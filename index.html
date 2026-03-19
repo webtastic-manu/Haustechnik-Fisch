@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haustechnik Fisch – Geesthacht</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Fraunces:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:      #1756F8;
+  --blue-dk:   #0d3cb5;
+  --blue-lt:   #e8effe;
+  --slate:     #1a1f2e;
+  --body:      #3d4452;
+  --muted:     #8892a4;
+  --line:      #e4e8f0;
+  --white:     #ffffff;
+  --bg:        #f5f7fc;
+  --red:       #f03a2e;
+
+  --ff-head: 'Fraunces', serif;
+  --ff-body: 'DM Sans', sans-serif;
+
+  --r: 12px;
+  --shadow: 0 4px 24px rgba(23,86,248,0.08);
+  --shadow-lg: 0 16px 48px rgba(23,86,248,0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--ff-body);
+  color: var(--body);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--slate);
+  padding: 0.55rem 5vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.02em;
+}
+.topbar a { color: rgba(255,255,255,0.75); text-decoration: none; }
+.topbar a:hover { color: #fff; }
+.topbar-left { display: flex; gap: 2rem; align-items: center; }
+.topbar-right { display: flex; gap: 1.5rem; align-items: center; }
+.notdienst-badge {
+  background: var(--red);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: 100px;
+}
+
+/* ── NAV ── */
+nav {
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(16px);
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 1px solid var(--line);
+  padding: 0 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  transition: box-shadow 0.3s;
+}
+nav.shadow { box-shadow: var(--shadow); }
+
+.nav-logo {
+  display: flex; align-items: center; gap: 0.75rem;
+  text-decoration: none;
+}
+.logo-mark {
+  width: 38px; height: 38px;
+  background: var(--blue);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo-mark svg { width: 20px; height: 20px; }
+.logo-text-top {
+  font-family: var(--ff-head);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--slate);
+  line-height: 1.1;
+}
+.logo-text-sub {
+  font-size: 0.67rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nav-links {
+  display: flex; gap: 0.25rem; list-style: none;
+}
+.nav-links a {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--body);
+  text-decoration: none;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-links a:hover { background: var(--blue-lt); color: var(--blue); }
+
+.nav-cta {
+  background: var(--blue);
+  color: #fff !important;
+  padding: 0.55rem 1.3rem !important;
+  border-radius: 100px !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s !important;
+  white-space: nowrap;
+}
+.nav-cta:hover { background: var(--blue-dk) !important; transform: translateY(-1px); }
+
+/* ── HERO ── */
+#hero {
+  min-height: calc(100svh - 100px);
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-content {
+  padding: 6rem 5vw 6rem 8vw;
+  position: relative; z-index: 2;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--blue-lt);
+  color: var(--blue);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  margin-bottom: 1.8rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.1s forwards;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--blue);
+  border-radius: 50%;
+}
+
+.hero-h1 {
+  font-family: var(--ff-head);
+  font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+  font-weight: 300;
+  color: var(--slate);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.2s forwards;
+}
+.hero-h1 em {
+  font-style: italic;
+  color: var(--blue);
+}
+
+.hero-p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 460px;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.3s forwards;
+}
+
+.hero-actions {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.4s forwards;
+}
+.btn-blue {
+  background: var(--blue);
+  color: #fff;
+  padding: 0.85rem 2rem;
+  border-radius: 100px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(23,86,248,0.3);
+}
+.btn-blue:hover { background: var(--blue-dk); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(23,86,248,0.35); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--slate);
+  padding: 0.85rem 2rem;
+  border-radius: 100px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1.5px solid var(--line);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.btn-outline:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-lt); }
+
+.hero-notdienst {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding: 1rem 1.25rem;
+  background: white;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  max-width: 340px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.5s forwards;
+}
+.notdienst-icon {
+  width: 40px; height: 40px;
+  background: rgba(240,58,46,0.1);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.notdienst-icon svg { width: 20px; height: 20px; }
+.notdienst-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.notdienst-num { font-size: 1rem; font-weight: 700; color: var(--slate); }
+
+/* Hero visual side */
+.hero-visual {
+  position: relative;
+  height: 100%;
+  min-height: 600px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #dde8ff 0%, #eef3ff 100%);
+}
+.hero-visual-bg {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 70% 30%, rgba(23,86,248,0.12) 0%, transparent 50%),
+                    radial-gradient(circle at 30% 80%, rgba(23,86,248,0.06) 0%, transparent 40%);
+}
+.hero-grid-pattern {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(23,86,248,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23,86,248,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.hero-cards-stack {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; gap: 1rem;
+  padding: 2rem;
+  animation: floatUp 0.8s cubic-bezier(.22,1,.36,1) 0.4s both;
+}
+@keyframes floatUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.hcard {
+  background: white;
+  border-radius: 16px;
+  padding: 1.1rem 1.4rem;
+  display: flex; align-items: center; gap: 1rem;
+  box-shadow: 0 4px 20px rgba(23,86,248,0.1);
+  min-width: 260px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.hcard:hover { transform: translateY(-3px) translateX(3px); box-shadow: 0 12px 32px rgba(23,86,248,0.15); }
+.hcard:nth-child(2) { margin-left: 2rem; }
+.hcard:nth-child(3) { margin-left: 1rem; }
+
+.hcard-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.hcard-icon.blue  { background: var(--blue-lt); }
+.hcard-icon.green { background: #e6f9f0; }
+.hcard-icon.orange{ background: #fff4e6; }
+.hcard-icon svg { width: 22px; height: 22px; }
+
+.hcard-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.1rem; }
+.hcard-title { font-size: 0.95rem; font-weight: 600; color: var(--slate); }
+
+/* ── STATS BAR ── */
+.stats-bar {
+  background: var(--slate);
+  padding: 2.5rem 5vw;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+}
+.stat-item {
+  padding: 0 2rem;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--ff-head);
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: white;
+  line-height: 1;
+}
+.stat-num span { color: var(--blue); }
+.stat-label {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.4rem;
+}
+
+/* ── SECTION COMMONS ── */
+.section { padding: 6rem 5vw; }
+.section-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 0.9rem;
+}
+.section-tag::before {
+  content: '';
+  width: 18px; height: 2px;
+  background: var(--blue);
+  border-radius: 2px;
+}
+.section-title {
+  font-family: var(--ff-head);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 300;
+  color: var(--slate);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.section-title em { font-style: italic; color: var(--blue); }
+.section-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 520px;
+  margin-bottom: 3.5rem;
+}
+
+/* ── LEISTUNGEN ── */
+#leistungen { background: var(--bg); }
+
+.leistungen-intro {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 4rem;
+  align-items: end;
+  margin-bottom: 3.5rem;
+}
+.leistungen-meta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.scard {
+  background: white;
+  border-radius: 18px;
+  padding: 2rem;
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  cursor: default;
+}
+.scard::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(.22,1,.36,1);
+}
+.scard:hover { border-color: rgba(23,86,248,0.2); box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.scard:hover::before { transform: scaleX(1); }
+
+.scard-icon {
+  width: 52px; height: 52px;
+  background: var(--blue-lt);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.4rem;
+  transition: background 0.3s;
+}
+.scard:hover .scard-icon { background: var(--blue); }
+.scard-icon svg { width: 26px; height: 26px; transition: filter 0.3s; }
+.scard:hover .scard-icon svg path,
+.scard:hover .scard-icon svg circle,
+.scard:hover .scard-icon svg rect,
+.scard:hover .scard-icon svg line,
+.scard:hover .scard-icon svg polyline { stroke: white; }
+
+.scard-num {
+  position: absolute; top: 1.5rem; right: 1.75rem;
+  font-family: var(--ff-head);
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: rgba(23,86,248,0.05);
+  line-height: 1;
+  transition: color 0.3s;
+}
+.scard:hover .scard-num { color: rgba(23,86,248,0.08); }
+
+.scard-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--slate);
+  margin-bottom: 0.6rem;
+}
+.scard-text {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+.scard-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--blue);
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  transition: gap 0.25s;
+}
+.scard:hover .scard-link { gap: 0.6rem; }
+
+/* ── ALBUD ── */
+#albud {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+  min-height: 520px;
+}
+.albud-visual {
+  background: linear-gradient(135deg, #1756F8 0%, #0d3cb5 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  padding: 4rem;
+}
+.albud-pattern {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+.albud-big {
+  position: absolute;
+  bottom: -0.2em; right: -0.05em;
+  font-family: var(--ff-head);
+  font-size: 13vw;
+  font-weight: 300;
+  color: rgba(255,255,255,0.05);
+  line-height: 1;
+  user-select: none;
+  white-space: nowrap;
+}
+.albud-badge {
+  position: relative; z-index: 2;
+  text-align: center;
+}
+.albud-icon-wrap {
+  width: 80px; height: 80px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 22px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.2rem;
+  backdrop-filter: blur(8px);
+}
+.albud-icon-wrap svg { width: 40px; height: 40px; }
+.albud-visual-title {
+  font-family: var(--ff-head);
+  font-size: 2rem;
+  font-weight: 300;
+  color: white;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+.albud-visual-sub { font-size: 0.875rem; color: rgba(255,255,255,0.6); }
+
+.albud-content {
+  padding: 5rem 6vw;
+  background: white;
+  display: flex; flex-direction: column; justify-content: center;
+}
+
+.albud-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.albud-item {
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  transition: border-color 0.25s, background 0.25s;
+  cursor: default;
+}
+.albud-item:hover { border-color: var(--blue); background: var(--blue-lt); }
+.albud-item-icon {
+  width: 36px; height: 36px; flex-shrink: 0;
+  background: var(--blue-lt);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.albud-item-icon svg { width: 18px; height: 18px; }
+.albud-item-name { font-size: 0.9rem; font-weight: 600; color: var(--slate); }
+.albud-item-sub  { font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+
+/* ── WHY US ── */
+#warum { background: var(--bg); }
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.why-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem 1.6rem;
+  border: 1px solid var(--line);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.why-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.why-icon {
+  width: 56px; height: 56px;
+  background: var(--blue-lt);
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.2rem;
+}
+.why-icon svg { width: 28px; height: 28px; }
+.why-title { font-size: 1rem; font-weight: 700; color: var(--slate); margin-bottom: 0.5rem; }
+.why-text  { font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+
+/* ── CTA ── */
+#cta {
+  background: var(--slate);
+  padding: 7rem 5vw;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.cta-glow {
+  position: absolute;
+  width: 600px; height: 400px;
+  background: radial-gradient(ellipse, rgba(23,86,248,0.35) 0%, transparent 70%);
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.cta-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.cta-content { position: relative; z-index: 2; }
+.cta-tag {
+  display: inline-block;
+  background: rgba(23,86,248,0.25);
+  color: #7da4fa;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  margin-bottom: 1.5rem;
+}
+.cta-title {
+  font-family: var(--ff-head);
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  font-weight: 300;
+  color: white;
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+}
+.cta-title em { font-style: italic; color: #7da4fa; }
+.cta-sub {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.5);
+  max-width: 420px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.75;
+}
+.cta-row {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+}
+.btn-white {
+  background: white;
+  color: var(--blue);
+  padding: 0.9rem 2.2rem;
+  border-radius: 100px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.25); }
+.btn-ghost-white {
+  background: transparent;
+  color: rgba(255,255,255,0.7);
+  padding: 0.9rem 2.2rem;
+  border-radius: 100px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost-white:hover { border-color: rgba(255,255,255,0.6); color: white; }
+
+.cta-contact-row {
+  display: flex; justify-content: center; gap: 4rem;
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  flex-wrap: wrap;
+}
+.cta-contact-item { text-align: center; }
+.cta-contact-label { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 0.4rem; }
+.cta-contact-val { font-size: 1rem; font-weight: 500; color: rgba(255,255,255,0.85); }
+.cta-contact-val a { color: inherit; text-decoration: none; }
+.cta-contact-val a:hover { color: #7da4fa; }
+
+/* ── FOOTER ── */
+footer {
+  background: #0d1120;
+  padding: 2rem 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-logo-area { display: flex; align-items: center; gap: 0.75rem; }
+.footer-logo-text { font-family: var(--ff-head); font-size: 1rem; color: rgba(255,255,255,0.5); font-weight: 300; }
+.footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.25); }
+.footer-links { display: flex; gap: 1.5rem; list-style: none; }
+.footer-links a { font-size: 0.75rem; color: rgba(255,255,255,0.35); text-decoration: none; }
+.footer-links a:hover { color: rgba(255,255,255,0.65); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(.22,1,.36,1), transform 0.7s cubic-bezier(.22,1,.36,1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: 0.08s; }
+.reveal-d2 { transition-delay: 0.16s; }
+.reveal-d3 { transition-delay: 0.24s; }
+.reveal-d4 { transition-delay: 0.32s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  #hero { grid-template-columns: 1fr; }
+  .hero-visual { min-height: 280px; }
+  .hero-content { padding: 4rem 5vw; }
+  #albud { grid-template-columns: 1fr; }
+  .albud-items { grid-template-columns: 1fr; }
+  .leistungen-intro { grid-template-columns: 1fr; gap: 1.5rem; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .stat-item:nth-child(2) { border-right: none; }
+  nav .nav-links { display: none; }
+  .topbar-left span:not(:first-child) { display: none; }
+}
+@media (max-width: 500px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="notdienst-badge">24h Notdienst</span>
+    <span>Wilhelm-Holert-Str. 16, 21502 Geesthacht</span>
+  </div>
+  <div class="topbar-right">
+    <a href="tel:017619580181">📞 0176 / 1958 01 81</a>
+    <a href="mailto:info@haustechnik-fisch.de">info@haustechnik-fisch.de</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 16V10M8 16V7M12 16V9M16 16V5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="4" cy="8" r="1.5" fill="white"/>
+        <circle cx="8" cy="5.5" r="1.5" fill="white"/>
+        <circle cx="12" cy="7" r="1.5" fill="white"/>
+        <circle cx="16" cy="3.5" r="1.5" fill="white"/>
+      </svg>
+    </div>
+    <div>
+      <div class="logo-text-top">Haustechnik Fisch</div>
+      <div class="logo-text-sub">Geesthacht</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#albud">Bauelemente</a></li>
+    <li><a href="#warum">Über uns</a></li>
+    <li><a href="#cta" class="nav-cta">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Meisterbetrieb · Geesthacht & Umgebung</div>
+    <h1 class="hero-h1">Ihr Zuhause in<br><em>besten Händen.</em></h1>
+    <p class="hero-p">Heizung, Sanitär, Rohrreinigung und moderne Bauelemente — Haustechnik Fisch steht für schnelle, saubere und kompetente Arbeit. Rund um die Uhr.</p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn-blue">Jetzt anfragen</a>
+      <a href="#leistungen" class="btn-outline">Alle Leistungen</a>
+    </div>
+    <div class="hero-notdienst">
+      <div class="notdienst-icon">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10" cy="10" r="8" stroke="#f03a2e" stroke-width="1.6"/>
+          <path d="M10 6v4l2.5 2.5" stroke="#f03a2e" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="notdienst-label">24h Notdienst erreichbar</div>
+        <div class="notdienst-num">0176 / 1958 01 81</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-visual-bg"></div>
+    <div class="hero-grid-pattern"></div>
+    <div class="hero-cards-stack">
+      <div class="hcard">
+        <div class="hcard-icon blue">
+          <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 3C7.5 3 5 6 5 9c0 4 6 10 6 10s6-6 6-10c0-3-2.5-6-6-6z" stroke="#1756F8" stroke-width="1.6"/>
+            <circle cx="11" cy="9" r="2" stroke="#1756F8" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="hcard-label">Standort</div>
+          <div class="hcard-title">Geesthacht & Umgebung</div>
+        </div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-icon green">
+          <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 11.5l5 5 9-9" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="hcard-label">Qualität</div>
+          <div class="hcard-title">Geprüfter Meisterbetrieb</div>
+        </div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-icon orange">
+          <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="5" width="16" height="12" rx="2" stroke="#ea7c1e" stroke-width="1.6"/>
+            <path d="M3 9h16" stroke="#ea7c1e" stroke-width="1.6"/>
+            <path d="M7 13h2M11 13h4" stroke="#ea7c1e" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="hcard-label">Seit Jahren</div>
+          <div class="hcard-title">Vertrauen in Geesthacht</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-num">24<span>h</span></div>
+    <div class="stat-label">Notdienst täglich</div>
+  </div>
+  <div class="stat-item reveal reveal-d1">
+    <div class="stat-num">2<span>+</span></div>
+    <div class="stat-label">Fachbereiche</div>
+  </div>
+  <div class="stat-item reveal reveal-d2">
+    <div class="stat-num">100<span>%</span></div>
+    <div class="stat-label">Meisterqualität</div>
+  </div>
+  <div class="stat-item reveal reveal-d3">
+    <div class="stat-num">1<span>×</span></div>
+    <div class="stat-label">Anruf genügt</div>
+  </div>
+</div>
+
+<!-- LEISTUNGEN -->
+<section id="leistungen" class="section">
+  <div class="leistungen-intro reveal">
+    <div>
+      <div class="section-tag">Haustechnik</div>
+      <h2 class="section-title">Alles aus<br><em>einer Hand.</em></h2>
+    </div>
+    <p class="section-sub" style="margin-bottom:0">Von der Rohrreinigung bis zur kompletten Wohnungssanierung — unser Team übernimmt, was auch immer Ihr Zuhause braucht. Sauber, schnell und mit echtem Fachwissen.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="scard reveal">
+      <div class="scard-num">01</div>
+      <div class="scard-icon">
+        <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13 4C8 4 5 8 5 12c0 2.5 1.5 4.5 3 6h10c1.5-1.5 3-3.5 3-6 0-4-3-8-8-8z" stroke="#1756F8" stroke-width="1.6"/>
+          <path d="M10 22h6M11 18v4M15 18v4" stroke="#1756F8" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="scard-title">Heizung & Sanitär</h3>
+      <p class="scard-text">Planung und Ausführung moderner Heizungsanlagen, Wärmepumpen, Solaranlagen und Sanitärinstallationen aller Art.</p>
+      <a href="#cta" class="scard-link">Anfragen →</a>
+    </div>
+    <div class="scard reveal reveal-d1">
+      <div class="scard-num">02</div>
+      <div class="scard-icon">
+        <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 13h14M6 9h14M6 17h14" stroke="#1756F8" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M9 6v2M13 6v2M17 6v2" stroke="#1756F8" stroke-width="1.6" stroke-linecap="round"/>
+          <rect x="4" y="4" width="18" height="18" rx="3" stroke="#1756F8" stroke-width="1.6"/>
+        </svg>
+      </div>
+      <h3 class="scard-title">Rohrreinigung</h3>
+      <p class="scard-text">Professionelle Reinigung von Rohr- und Kanalsystemen mit 24-Stunden Notdienst. Leckortung, Bautrocknung und Thermographie.</p>
+      <a href="#cta" class="scard-link">Anfragen →</a>
+    </div>
+    <div class="scard reveal reveal-d2">
+      <div class="scard-num">03</div>
+      <div class="scard-icon">
+        <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="10" width="18" height="12" rx="2" stroke="#1756F8" stroke-width="1.6"/>
+          <path d="M8 10V8a5 5 0 0 1 10 0v2" stroke="#1756F8" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="13" cy="16" r="2" stroke="#1756F8" stroke-width="1.6"/>
+        </svg>
+      </div>
+      <h3 class="scard-title">Bäder & Wellness</h3>
+      <p class="scard-text">Komplette Badsanierungen, Neugestaltungen und Badewannenbeschichtung — Ihr Traumbad mit moderner Planung und Ausführung.</p>
+      <a href="#cta" class="scard-link">Anfragen →</a>
+    </div>
+    <div class="scard reveal">
+      <div class="scard-num">04</div>
+      <div class="scard-icon">
+        <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 21L13 5l8 16H5z" stroke="#1756F8" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M9.5 16h7" stroke="#1756F8" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="scard-title">Wohnungssanierung</h3>
+      <p class="scard-text">Vom Wasserschaden bis zum Wiederaufbau — wir führen alle Arbeiten bis zur Endreinigung durch, damit Sie sich wieder wohlfühlen.</p>
+      <a href="#cta" class="scard-link">Anfragen →</a>
+    </div>
+    <div class="scard reveal reveal-d1">
+      <div class="scard-num">05</div>
+      <div class="scard-icon">
+        <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="13" cy="13" r="4" stroke="#1756F8" stroke-width="1.6"/>
+          <path d="M13 4v3M13 19v3M4 13h3M19 13h3" stroke="#1756F8" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M7 7l2 2M15 15l2 2M7 19l2-2M15 9l2-2" stroke="#1756F8" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="scard-title">Armaturenveredelung</h3>
+      <p class="scard-text">Alte Armaturen neu aufbereiten statt teuer ersetzen — unsere Beschichtungen geben Ihren Armaturen ein zweites Leben.</p>
+      <a href="#cta" class="scard-link">Anfragen →</a>
+    </div>
+    <div class="scard reveal reveal-d2">
+      <div class="scard-num">06</div>
+      <div class="scard-icon">
+        <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 20V8l7-4 7 4v12H6z" stroke="#1756F8" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M10 20v-5h6v5" stroke="#1756F8" stroke-width="1.6"/>
+          <path d="M13 10v2M11 12h4" stroke="#1756F8" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="scard-title">Erneuerbare Energien</h3>
+      <p class="scard-text">Solaranlagen und Wärmepumpen für Ihr Haus — wir beraten Sie zu kosteneffizienten, umweltfreundlichen Heiztechniken.</p>
+      <a href="#cta" class="scard-link">Anfragen →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ALBUD BAUELEMENTE -->
+<div id="albud">
+  <div class="albud-visual">
+    <div class="albud-pattern"></div>
+    <div class="albud-big">Albud</div>
+    <div class="albud-badge">
+      <div class="albud-icon-wrap">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="28" height="28" rx="3" stroke="white" stroke-width="1.8"/>
+          <rect x="14" y="6" width="1.5" height="28" fill="white" opacity="0.4"/>
+          <rect x="24.5" y="6" width="1.5" height="28" fill="white" opacity="0.4"/>
+          <rect x="6" y="18" width="28" height="1.5" fill="white" opacity="0.4"/>
+          <circle cx="20" cy="19" r="2.5" fill="white"/>
+        </svg>
+      </div>
+      <div class="albud-visual-title">Albud<br>Bauelemente</div>
+      <div class="albud-visual-sub">Fenster · Türen · Fassaden</div>
+    </div>
+  </div>
+  <div class="albud-content">
+    <div class="section-tag reveal">Bauelemente</div>
+    <h2 class="section-title reveal">Fenster & Türen<br><em>in Topqualität.</em></h2>
+    <p class="section-sub reveal" style="margin-bottom:1.5rem">Als zweites Standbein bietet Haustechnik Fisch über Albud Bauelemente hochwertige Fenster, Türen und Fassadenelemente — von modern bis traditionell.</p>
+    <div class="albud-items">
+      <div class="albud-item reveal">
+        <div class="albud-item-icon">
+          <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="14" height="14" rx="1.5" stroke="#1756F8" stroke-width="1.4"/>
+            <line x1="9" y1="2" x2="9" y2="16" stroke="#1756F8" stroke-width="1.4"/>
+            <line x1="2" y1="9" x2="16" y2="9" stroke="#1756F8" stroke-width="1.4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="albud-item-name">Fenster</div>
+          <div class="albud-item-sub">Schwing- & Schiebetechnik</div>
+        </div>
+      </div>
+      <div class="albud-item reveal reveal-d1">
+        <div class="albud-item-icon">
+          <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="1" width="12" height="16" rx="1.5" stroke="#1756F8" stroke-width="1.4"/>
+            <circle cx="13" cy="9" r="1" fill="#1756F8"/>
+          </svg>
+        </div>
+        <div>
+          <div class="albud-item-name">Türen</div>
+          <div class="albud-item-sub">Modern & traditionell</div>
+        </div>
+      </div>
+      <div class="albud-item reveal reveal-d2">
+        <div class="albud-item-icon">
+          <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="3" width="14" height="12" rx="1.5" stroke="#1756F8" stroke-width="1.4"/>
+            <path d="M5 7h8M5 10h8" stroke="#1756F8" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="albud-item-name">Rolläden</div>
+          <div class="albud-item-sub">Fassadenwände & mehr</div>
+        </div>
+      </div>
+      <div class="albud-item reveal reveal-d3">
+        <div class="albud-item-icon">
+          <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 2L3 6v10h4V12h4v4h4V6L9 2z" stroke="#1756F8" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="albud-item-name">Holztüren</div>
+          <div class="albud-item-sub">Natürlich & langlebig</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WARUM WIR -->
+<section id="warum" class="section">
+  <div style="text-align:center; margin-bottom:3.5rem" class="reveal">
+    <div class="section-tag" style="justify-content:center">Warum Haustechnik Fisch</div>
+    <h2 class="section-title">Was uns <em>auszeichnet.</em></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="14" r="10" stroke="#1756F8" stroke-width="1.8"/>
+          <path d="M14 8v6l3.5 3.5" stroke="#1756F8" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="why-title">24h Notdienst</h3>
+      <p class="why-text">Rohrbruch um Mitternacht? Kein Problem. Wir sind rund um die Uhr erreichbar und schnell vor Ort.</p>
+    </div>
+    <div class="why-card reveal reveal-d1">
+      <div class="why-icon">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 4l2.5 7.5H24l-6.5 4.5 2.5 7.5L14 19l-6 4.5 2.5-7.5L4 11.5h7.5L14 4z" stroke="#1756F8" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3 class="why-title">Meisterbetrieb</h3>
+      <p class="why-text">Arbeit auf höchstem Niveau — unser Meisterbrief ist Ihr Qualitätsversprechen bei jedem Auftrag.</p>
+    </div>
+    <div class="why-card reveal reveal-d2">
+      <div class="why-icon">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 22V10l8-6 8 6v12H6z" stroke="#1756F8" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M11 22v-6h6v6" stroke="#1756F8" stroke-width="1.8"/>
+        </svg>
+      </div>
+      <h3 class="why-title">Rundum-Service</h3>
+      <p class="why-text">Vom Schaden bis zur Endreinigung — wir übernehmen alles, damit Sie sich um nichts kümmern müssen.</p>
+    </div>
+    <div class="why-card reveal reveal-d3">
+      <div class="why-icon">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10" cy="10" r="5" stroke="#1756F8" stroke-width="1.8"/>
+          <circle cx="19" cy="18" r="5" stroke="#1756F8" stroke-width="1.8"/>
+          <path d="M14 10h1a4 4 0 0 1 4 4v1" stroke="#1756F8" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="why-title">Zwei Fachbereiche</h3>
+      <p class="why-text">Haustechnik und Bauelemente unter einem Dach — Ihr Partner für alles, was rund ums Haus anfällt.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-glow"></div>
+  <div class="cta-grid"></div>
+  <div class="cta-content">
+    <div class="cta-tag reveal">Kontakt aufnehmen</div>
+    <h2 class="cta-title reveal">Ihr Projekt wartet.<br><em>Wir auch.</em></h2>
+    <p class="cta-sub reveal">Schreiben Sie uns oder rufen Sie einfach an — wir melden uns schnell zurück und beraten Sie kostenlos.</p>
+    <div class="cta-row reveal">
+      <a href="tel:017619580181" class="btn-white">📞 Jetzt anrufen</a>
+      <a href="mailto:info@haustechnik-fisch.de" class="btn-ghost-white">E-Mail schreiben</a>
+    </div>
+    <div class="cta-contact-row reveal">
+      <div class="cta-contact-item">
+        <div class="cta-contact-label">Telefon</div>
+        <div class="cta-contact-val"><a href="tel:017619580181">0176 / 1958 01 81</a></div>
+      </div>
+      <div class="cta-contact-item">
+        <div class="cta-contact-label">E-Mail</div>
+        <div class="cta-contact-val"><a href="mailto:info@haustechnik-fisch.de">info@haustechnik-fisch.de</a></div>
+      </div>
+      <div class="cta-contact-item">
+        <div class="cta-contact-label">Adresse</div>
+        <div class="cta-contact-val">Wilhelm-Holert-Str. 16, Geesthacht</div>
+      </div>
+      <div class="cta-contact-item">
+        <div class="cta-contact-label">Notdienst</div>
+        <div class="cta-contact-val">24 Stunden / 7 Tage</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo-area">
+    <div class="logo-mark" style="width:30px;height:30px;border-radius:8px;">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:16px;height:16px">
+        <path d="M4 16V10M8 16V7M12 16V9M16 16V5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="footer-logo-text">Haustechnik Fisch</span>
+  </div>
+  <p class="footer-copy">© 2025 Haustechnik Fisch, Geesthacht. Alle Rechte vorbehalten.</p>
+  <ul class="footer-links">
+    <li><a href="#">Impressum</a></li>
+    <li><a href="#">Datenschutz</a></li>
+    <li><a href="#">Kontakt</a></li>
+  </ul>
+</footer>
+
+<script>
+// Scroll nav shadow
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('shadow', window.scrollY > 20);
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
